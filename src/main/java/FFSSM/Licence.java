@@ -1,7 +1,7 @@
 /**
  * @(#) LicencePlongeur.java
  */
-package ffssm;
+package FFSSM;
 
 import java.time.LocalDate;
 
@@ -34,8 +34,12 @@ public class Licence {
      * @return vrai si valide à la date d
      **/
     public boolean estValide(LocalDate d) {
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        if (delivrance == null || d == null) {
+            return false;
+        }
+        // Une licence est valide pendant 1 an à partir de sa date de délivrance
+        LocalDate dateExpiration = delivrance.plusYears(1);
+        return !d.isBefore(delivrance) && d.isBefore(dateExpiration);
     }
 
 }

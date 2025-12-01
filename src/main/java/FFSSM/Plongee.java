@@ -1,9 +1,11 @@
 /**
  * @(#) Plongee.java
  */
-package ffssm;
+package FFSSM;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Plongee {
 
@@ -16,6 +18,8 @@ public class Plongee {
 	public int profondeur;
 
 	public int duree;
+	
+	private List<Licence> participants;
 
 	public Plongee(Site lieu, DiplomeDeMoniteur chefDePalanquee, LocalDate date, int profondeur, int duree) {
 		this.lieu = lieu;
@@ -23,11 +27,13 @@ public class Plongee {
 		this.date = date;
 		this.profondeur = profondeur;
 		this.duree = duree;
+		this.participants = new ArrayList<>();
 	}
 
 	public void ajouteParticipant(Licence participant) {
-		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		if (participant != null) {
+			this.participants.add(participant);
+		}
 	}
 
 	/**
@@ -37,8 +43,19 @@ public class Plongee {
 	 * @return vrai si la plongée est conforme
 	 */
 	public boolean estConforme() {
-		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		if (participants.isEmpty()) {
+			return true;
+		}
+		for (Licence licence : participants) {
+			if (!licence.estValide(date)) {
+				return false;
+			}
+		}
+		return true;
+	}
+	
+	public List<Licence> getParticipants() {
+		return participants;
 	}
 
 }
